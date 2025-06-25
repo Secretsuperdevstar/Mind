@@ -13,6 +13,10 @@ on:
       - "**/*.js"
       - "**/*.vue"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     timeout-minutes: 60
@@ -45,4 +49,4 @@ jobs:
 
       - name: Run E2E tests
         run: |
-          pnpm run test
+          pnpm run test:e2e
